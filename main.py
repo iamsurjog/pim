@@ -1,4 +1,5 @@
 import typer
+import modules
 
 app = typer.Typer(
     name="pim",
@@ -26,7 +27,8 @@ app.add_typer(pkg_app, name="pkg")
 @app.command()
 def init():
     """Initialize a fresh workspace manifest and select a Python version."""
-    print("init not implemented")
+    modules.init()
+    # print("init not implemented")
 
 
 @app.command()
