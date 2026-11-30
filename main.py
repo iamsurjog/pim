@@ -28,7 +28,6 @@ app.add_typer(pkg_app, name="pkg")
 def init():
     """Initialize a fresh workspace manifest and select a Python version."""
     modules.init()
-    # print("init not implemented")
 
 
 @app.command()

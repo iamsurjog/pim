@@ -14,12 +14,17 @@ def init():
         # TODO: Ensure valid python versions used
         version = input("Python Version: ")
         main = input("Entry point [Default: main.py]: ")
+        if main == "":
+            main  = "main.py"
 
         while not create_file(path=cwd, filename=main):
             main = input("Entry point [Default: main.py]: ")
+            if main == "":
+                main  = "main.py"
 
         config = {
-                    "version": version,
+                    "python": version,
+                    "version": "0.0.0",
                     "main": main,
                     "scripts": { },
                     "packages": [ ],
