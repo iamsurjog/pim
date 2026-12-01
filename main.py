@@ -1,5 +1,11 @@
+from ast import mod
+from typing import final
+
 import typer
 import modules
+from temp import download_python
+import utils
+import json
 
 app = typer.Typer(
     name="pim",
@@ -90,25 +96,54 @@ def py_search():
 @py_app.command("versions")
 def py_versions():
     """List all Python interpreter versions downloaded locally."""
-    print("py versions not implemented")
+    paths = utils.get_installed_versions_paths()
+    for i in paths.keys():
+        print(i)
 
 
 @py_app.command("use")
 def py_use():
     """Switch the current project workspace to a specific Python version."""
-    print("py use not implemented")
+    versions = list( utils.get_installed_versions_paths().keys() )
+    versions.append("Download new version")
+
+    selected = utils.select_input(versions)
+    final_version = selected
+    if selected == "Download new version":
+        version = input("Enter Version to download: ")
+        final_version = modules.download_python(version)
+
+    # Open the file in read mode with UTF-8 encoding
+    with open("pim.json", "r", encoding="utf-8") as file:
+        config = json.load(file)
+
+    config['python'] = final_version
+
+    with open("pim.json", "w", encoding="utf-8") as file:
+        json.dump(config, file, indent=4, ensure_ascii=False)
+
+
 
 
 @py_app.command("download")
-def py_download():
+def py_download(version: str):
     """Download and cache a portable standalone CPython runtime version."""
-    print("py download not implemented")
+    modules.download_python(version)
 
 
-@py_app.command("status")
-def py_status():
-    """Display full configuration diagnostics for the active runtime."""
-    print("py status not implemented")
+# TODO: Look at this later on
+# @py_app.command("status")
+# def py_status():
+#     """Display full configuration diagnostics for the active runtime."""
+#
+#     """
+#         Stuff like:
+#         Resolved:    3.15.0t → NOT INSTALLED (run `pim py download 3.15t`)
+#         Shell Hook:  .envrc stale (missing `lxml` — run `pim sync`)
+#
+#     """
+#
+#     print("py status not implemented")
 
 
 # --- `pkg` Subcommands ---
