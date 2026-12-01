@@ -2,6 +2,8 @@ import os
 from pathlib import Path
 import warnings
 import json
+import utils
+from .py_download import download_python
 
 def init():
     """
@@ -12,7 +14,15 @@ def init():
         print("A pim has been already been init here")
     else:
         # TODO: Ensure valid python versions used
-        version = input("Python Version: ")
+        versions = list( utils.get_installed_versions_paths().keys() )
+        versions.append("Download new version")
+
+        selected = utils.select_input(versions)
+        version = selected
+        if selected == "Download new version":
+            version = input("Enter Version to download: ")
+            version = download_python(version)
+
         main = input("Entry point [Default: main.py]: ")
         if main == "":
             main  = "main.py"
@@ -44,7 +54,6 @@ def create_file(path: Path, filename: str) -> bool:
         try:
             s = path / filename
             if s.exists():
-                print("File already exists")
                 return True
             s.touch()
             return True
