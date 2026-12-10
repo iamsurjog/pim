@@ -1,11 +1,8 @@
-from ast import mod
-from typing import final
-
+import json
 import typer
 import modules
-from temp import download_python
 import utils
-import json
+import os
 
 app = typer.Typer(
     name="pim",
@@ -37,9 +34,14 @@ def init():
 
 
 @app.command()
-def add():
+def add(package: str, version: str = ""):
     """Add a package dependency to the project context."""
-    print("add not implemented")
+    if version == "":
+        installed = modules.install_package(package)
+    else:
+        installed = modules.install_package(package, version)
+    for pkg in installed:
+        print(f"Ready: {pkg.name}=={pkg.version} ({pkg.tag}) -> {pkg.root_dir}")
 
 
 @app.command()
@@ -113,14 +115,14 @@ def py_use():
         version = input("Enter Version to download: ")
         final_version = modules.download_python(version)
 
-    # Open the file in read mode with UTF-8 encoding
-    with open("pim.json", "r", encoding="utf-8") as file:
-        config = json.load(file)
+    if "pim.json" in os.listdir():
+        config = utils.get_pim_data()
+        config['python'] = final_version
 
-    config['python'] = final_version
-
-    with open("pim.json", "w", encoding="utf-8") as file:
-        json.dump(config, file, indent=4, ensure_ascii=False)
+        with open("pim.json", "w", encoding="utf-8") as file:
+            json.dump(config, file, indent=4, ensure_ascii=False)
+    else:
+        print("Do pim init first to create a pim project")
 
 
 

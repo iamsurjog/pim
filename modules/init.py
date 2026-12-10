@@ -13,7 +13,6 @@ def init():
     if (cwd / "pim.json").exists():
         print("A pim has been already been init here")
     else:
-        # TODO: Ensure valid python versions used
         versions = list( utils.get_installed_versions_paths().keys() )
         versions.append("Download new version")
 
