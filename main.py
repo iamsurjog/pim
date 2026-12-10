@@ -69,9 +69,9 @@ def clear():
 
 
 @app.command()
-def run():
+def run(script: str = ""):
     """Execute a Python script using dynamic, environmentless injection."""
-    print("run not implemented")
+    modules.run_project()
 
 
 @app.command()
